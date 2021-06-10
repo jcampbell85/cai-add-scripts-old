@@ -35,6 +35,7 @@ if(!class_exists('CAI_Add_Scripts')){
       );
 
       $this->load_dependencies();
+      $this->updater();
       $this->define_public_hooks();
       $this->define_admin_hooks();
     }
@@ -42,6 +43,11 @@ if(!class_exists('CAI_Add_Scripts')){
     function load_dependencies(){
       require_once $this->settings['dir'] . '/public/class-cai-add-scripts-public.php';
       require_once $this->settings['dir'] . '/admin/class-cai-add-scripts-admin.php';
+      require_once $this->settings['dir'] . '/admin/class-cai-tools-plugin-updater.php';
+    }
+
+    function updater(){
+      $cai_add_scripts_update = new CAI_Tools_Plugin_Updater($this->settings);
     }
 
     function define_public_hooks(){
