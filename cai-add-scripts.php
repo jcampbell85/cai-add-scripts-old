@@ -1,0 +1,103 @@
+<?php
+/**
+ * Plugin Name: CAI Add Scripts
+ * Plugin URI: https://childressagency.com
+ * Description: Add scripts to header, body and footer
+ * Author: Childress Agency
+ * Author URI: https://childressagency.com
+ * Copyright: 2021 Childress Agency
+ * Version: 1.0.0
+ * Text Domain: cai-add-scripts
+ * 
+ * @package Childress Agency Tools
+ * @subpackage Add Scripts
+ */
+
+if(!defined('ABSPATH')){ exit; }
+
+if(!class_exists('CAI_Add_Scripts')){
+  class CAI_Add_Scripts{
+    private $settings;
+
+    function __construct(){
+      $plugin_data = get_file_data(__FILE__, array('Version' => 'Version'));
+
+      $this->settings = array(
+        'plugin_name' => __('Childress Agency Add Scripts', 'cai-add-scripts'),
+        'plugin_slug' => 'cai-add-scripts',
+        'version' => $plugin_data['Version'],
+        'dir' => dirname(__FILE__),
+        'url' => plugin_dir_url(__FILE__),
+        'license_active' => $this->validate_license(),
+        'capability' => 'manage_options',
+        'body_open_support' => $this->is_body_open_supported(),
+        'gtm_id' => get_option('cai_add_scripts_gtm_id')
+      );
+
+      $this->load_dependencies();
+      $this->define_public_hooks();
+      $this->define_admin_hooks();
+    }
+
+    function load_dependencies(){
+      require_once $this->settings['dir'] . '/public/class-cai-add-scripts-public.php';
+      require_once $this->settings['dir'] . '/admin/class-cai-add-scripts-admin.php';
+    }
+
+    function define_public_hooks(){
+      if($this->settings['license_active'] == true){
+        $cai_add_scripts_public = new CAI_Add_Scripts_Public($this->settings);
+
+        add_action('wp_head', array($cai_add_scripts_public, 'head_insert'), 5);
+        add_action('wp_footer', array($cai_add_scripts_public, 'footer_insert'), 5);
+
+        if($this->settings['body_open_support'] == true){
+          add_action('wp_body_open', array($cai_add_scripts_public, 'body_open_insert'), 5);
+        }
+      }
+    }
+
+    function define_admin_hooks(){
+      $cai_add_scripts_admin = new CAI_Add_Scripts_Admin($this->settings);
+
+      add_action('init', array($this, 'cai_load_textdomain'));
+      add_action ('admin_enqueue_scripts', array($this, 'enqueue_admin_styles'));
+
+      add_action('admin_menu', array($cai_add_scripts_admin, 'create_admin_menu'));
+    }
+
+    function validate_license(){
+      // todo: license validation
+      $this->settings['license_active'] = true;
+    }
+
+    function is_body_open_supported(){
+      if(version_compare(get_blogInfo('version'), '5.2', '>=') && function_exists('wp_body_open')){
+        return true;
+      }
+
+      return false;
+    }
+
+    function enqueue_admin_styles(){
+      wp_register_style(
+        $this->settings['plugin_slug'],
+        $this->settings['url'] . 'css/cai-add-scripts.css',
+        false,
+        $this->settings['version'];
+      );
+
+      wp_enqueue_style($this->settings['plugin_slug']);
+    }
+
+    function cai_load_textdomain(){
+      load_plugin_textdomain(
+        $this->settings['plugin_slug'], 
+        false, 
+        basename(dirname(__FILE__)) . '/languages'
+      );
+    }
+  } //end class
+
+  $cai_add_scripts = new CAI_Add_Scripts();
+}
