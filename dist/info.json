@@ -1,0 +1,21 @@
+{
+  "name" : "CAI Tools Add Scripts",
+  "version" : "1.0.0",
+  "download_url": "https://childressagency.com/cai-add-scripts/misha-plugin.zip",
+  "requires": "5.2",
+  "tested": "5.2",
+  "requires_php": "7.0",
+  "last_updated": "2021-06-10 19:00:00",
+  "sections": {
+    "description": "Add GTM and scripts to header, footer and body open (if supported)",
+    "installation": "Upload the plugin to your blog, Activate it, that's it!",
+    "changelog": "<h4>1.0.0 – June 10, 2021</h4><ul><li>Initial release</li></ul>"
+  },
+  "banners": {
+    "low": "https://childressagency.com/cai-add-scripts/banner-772x250.jpg",
+    "high": "https://childressagency.com/cai-add-scripts/banner-1544x500.jpg"
+  },
+  "contributors" : {
+    "John Campbell" : "https://childressagency.com"
+  }
+}
