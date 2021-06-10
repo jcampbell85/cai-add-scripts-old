@@ -64,6 +64,7 @@ if(!class_exists('CAI_Add_Scripts')){
       add_action ('admin_enqueue_scripts', array($this, 'enqueue_admin_styles'));
 
       add_action('admin_menu', array($cai_add_scripts_admin, 'create_admin_menu'));
+      add_action('admin_init', array($cai_add_scripts_admin, 'create_settings_page'));
     }
 
     function validate_license(){
