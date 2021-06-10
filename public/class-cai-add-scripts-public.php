@@ -3,7 +3,7 @@
  * CAI_Add_Scripts_Public
  * 
  * @package Childress Agency Tools
- * @subpackage Add Scripts
+ * @subpackage CAI Add Scripts
  * 
  * @type class
  * @since 1.0.0

@@ -10,7 +10,7 @@
  * Text Domain: cai-add-scripts
  * 
  * @package Childress Agency Tools
- * @subpackage Add Scripts
+ * @subpackage CAI Add Scripts
  */
 
 if(!defined('ABSPATH')){ exit; }
