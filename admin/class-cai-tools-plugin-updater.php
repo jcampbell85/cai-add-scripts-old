@@ -17,7 +17,9 @@ if(!class_exists('CAI_Tools_Plugin_Updater')){
       $this->settings = $settings;
 
       add_filter('plugins_api', 'cai_tools_plugin_info', 20, 3);
-      add_filter('site_transient_update_plugins', 'cai_tools_push_update');
+      if($this->settings['license_active']){
+        add_filter('site_transient_update_plugins', 'cai_tools_push_update');
+      }
       add_action('upgrader_process_complete', 'cai_tools_after_update', 10, 2);
     }
     
