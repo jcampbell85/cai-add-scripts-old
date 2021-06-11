@@ -80,7 +80,7 @@ if(!class_exists('CAI_Tools_Plugin_Updater')){
         $res->author_profile = 'https://childressagency.com';
         $res->download_link = $remote->download_url;
         $res->trunk = $remote->download_url;
-        $res->requires_php = '5.3';
+        $res->requires_php = $remote->requires_php;
         $res->last_updated = $remote->last_updated;
         $res->sections = array(
           'description' => $remote->sections->description,
@@ -91,13 +91,13 @@ if(!class_exists('CAI_Tools_Plugin_Updater')){
 
         // in case you want the screenshots tab, use the following HTML format for its content:
         // <ol><li><a href="IMG_URL" target="_blank"><img src="IMG_URL" alt="CAPTION" /></a><p>CAPTION</p></li></ol>
-        if(!empty( $remote->sections->screenshots)){
-          $res->sections['screenshots'] = $remote->sections->screenshots;
-        }
+        //if(!empty( $remote->sections->screenshots)){
+        //  $res->sections['screenshots'] = $remote->sections->screenshots;
+        //}
 
         $res->banners = array(
-          'low' => 'https://childressagency.com/banner-772x250.jpg',
-          'high' => 'https://childressagency.com/banner-1544x500.jpg'
+          'low' => $remote->banners->low,
+          'high' => $remote->banners->high
         );
 
         return $res;
