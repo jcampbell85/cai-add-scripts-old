@@ -22,7 +22,7 @@
       echo '<label>' . esc_html__('Google Tag Manager ID', 'cai-add-scripts') . '</label>';
       printf(
         '<input type="text" id="cai_gtm_id" name="cai_gtm_id" value="%s" />',
-        isset($this->settings['gtm_id']) ? esc_attr($this->settings['gtm_id']) : '';
+        isset($this->settings['gtm_id']) ? esc_attr($this->settings['gtm_id']) : ''
       );
       submit_button();
     ?>
