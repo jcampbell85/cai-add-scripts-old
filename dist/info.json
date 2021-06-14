@@ -1,6 +1,6 @@
 {
   "name" : "CAI Tools Add Scripts",
-  "version" : "1.0.7",
+  "version" : "1.0.8",
   "download_url": "https://childressagency.com/cai-add-scripts/cai-add-scripts.zip",
   "requires": "5.2",
   "tested": "5.7.2",
@@ -9,7 +9,7 @@
   "sections": {
     "description": "Add GTM and scripts to header, footer and body open (if supported)",
     "installation": "Upload the plugin to your blog, Activate it, that's it!",
-    "changelog": "<h4>1.0.7 - June 14, 2021</h4><ul><li>Fixed spelling of CSS file</li><li>Fixed license validation</li><li>Fixed typo in settings forms</li></ul><h4>1.0.0 – June 10, 2021</h4><ul><li>Initial release</li></ul>"
+    "changelog": "<h4>1.0.8 - June 14, 2021</h4><ul><li>Fixed spelling of CSS file</li><li>Fixed license validation</li><li>Fixed typo in settings forms</li><li>Fixed GTM ID setting check</li><li>Fixed outputs</li></ul><h4>1.0.0 – June 10, 2021</h4><ul><li>Initial release</li></ul>"
   },
   "banners": {
     "low": "https://childressagency.com/cai-add-scripts/banner-772x250.jpg",
