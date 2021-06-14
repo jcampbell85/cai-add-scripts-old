@@ -1,0 +1,23 @@
+{
+  "name": "cai-add-scripts",
+  "version": "1.0.0",
+  "description": "Childress Agency Tools - Add Scripts WordPress plugin",
+  "main": "gulpfile.js",
+  "dependencies": {
+    "gulp": "^4.0.2"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://childress_dev@bitbucket.org/childress-agency/cai-add-scripts.git"
+  },
+  "author": "Childress Agency",
+  "license": "ISC",
+  "homepage": "https://bitbucket.org/childress-agency/cai-add-scripts#readme",
+  "devDependencies": {
+    "gulp": "^4.0.2",
+    "gulp-zip": "^5.0.2"
+  }
+}
