@@ -6,7 +6,7 @@
  * Author: Childress Agency
  * Author URI: https://childressagency.com
  * Copyright: 2021 Childress Agency
- * Version: 1.0.1
+ * Version: 1.0.6
  * Text Domain: cai-add-scripts
  * 
  * @package Childress Agency Tools
@@ -35,7 +35,7 @@ if(!class_exists('CAI_Add_Scripts')){
       );
 
       $this->load_dependencies();
-      $this->updater();
+      $this->init();
       $this->define_public_hooks();
       $this->define_admin_hooks();
     }
@@ -43,11 +43,15 @@ if(!class_exists('CAI_Add_Scripts')){
     function load_dependencies(){
       require_once $this->settings['dir'] . '/public/class-cai-add-scripts-public.php';
       require_once $this->settings['dir'] . '/admin/class-cai-add-scripts-admin.php';
-      require_once $this->settings['dir'] . '/admin/class-cai-tools-plugin-updater.php';
+      require_once $this->settings['dir'] . '/vendors/plugin-update-checker/plugin-update-checker.php';
+      //require_once $this->settings['dir'] . '/admin/class-cai-tools-plugin-updater.php';
     }
 
-    function updater(){
-      $cai_add_scripts_update = new CAI_Tools_Plugin_Updater($this->settings);
+    function init(){
+      add_action('init', array($this, 'cai_load_textdomain'));
+      add_action('plugins_loaded', array($this, 'cai_update_checker'));
+      add_action ('admin_enqueue_scripts', array($this, 'enqueue_admin_styles'));
+      add_filter('plugin_action_links_' . plugin_basename(__FILE__), array($this, 'add_settings_link'));
     }
 
     function define_public_hooks(){
@@ -65,9 +69,6 @@ if(!class_exists('CAI_Add_Scripts')){
 
     function define_admin_hooks(){
       $cai_add_scripts_admin = new CAI_Add_Scripts_Admin($this->settings);
-
-      add_action('init', array($this, 'cai_load_textdomain'));
-      add_action ('admin_enqueue_scripts', array($this, 'enqueue_admin_styles'));
 
       add_action('admin_menu', array($cai_add_scripts_admin, 'create_admin_menu'));
       add_action('admin_init', array($cai_add_scripts_admin, 'create_settings_page'));
@@ -103,6 +104,20 @@ if(!class_exists('CAI_Add_Scripts')){
         false, 
         basename(dirname(__FILE__)) . '/languages'
       );
+    }
+
+    function cai_update_checker(){
+      $myUpdateChecker = Puc_v4_Factory::buildUpdateChecker(
+  	    'https://childressagency.com/' . $this->settings['plugin_slug'] . '/info.json',
+	      __FILE__, //Full path to the main plugin file or functions.php.
+	      $this->settings['plugin_slug']
+      );
+    }
+
+    public function add_settings_link($links){
+      $links[] = '<a href="' . esc_url(get_admin_url(null, 'admin.php?page=cai-tools-menu')) . '">' . esc_html__('Settings', 'cai-add-scripts') . '</a>';
+
+      return $links;
     }
   } //end class
 
