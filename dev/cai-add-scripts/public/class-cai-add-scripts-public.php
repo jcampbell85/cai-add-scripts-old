@@ -21,7 +21,7 @@ if(!class_exists('CAI_Add_Scripts_Public')){
     }
 
     function head_insert(){
-      if(isset($this->settings['gtm_id'])){
+      if($this->settings['gtm_id'] !== false && $this->settings['gtm_id'] !== ''){
         printf(
           '<!-- Google Tag Manager - added with CAI Tools -->' . "\n" .
           '<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({\'gtm.start\':
@@ -36,19 +36,19 @@ if(!class_exists('CAI_Add_Scripts_Public')){
 
       $head_insert = get_option('cai_head_insert');
       if($head_insert != ''){
-        echo esc_html(wp_unslash($head_insert)) . "\n";
+        echo wp_unslash($head_insert) . "\n";
       }
     }
 
     function footer_insert(){
       $footer_insert = get_option('cai_footer_insert');
       if($footer_insert != ''){
-        echo esc_html(wp_unslash($footer_insert)) . "\n";
+        echo wp_unslash($footer_insert) . "\n";
       }
     }
 
     function body_open_insert(){
-      if(isset($this->settings['gtm_id'])){
+      if($this->settings['gtm_id'] !== false && $this->settings['gtm_id'] !== ''){
         printf(
           '<!-- Google Tag Manager (noscript) - added with CAI Tools -->' . "\n" .
           '<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=%s"
@@ -60,7 +60,7 @@ if(!class_exists('CAI_Add_Scripts_Public')){
 
       $body_insert = get_option('cai_body_open_insert');
       if($body_insert != ''){
-        echo esc_html(wp_unslash($body_insert)) . "\n";
+        echo wp_unslash($body_insert) . "\n";
       }
     }
   } //end class
