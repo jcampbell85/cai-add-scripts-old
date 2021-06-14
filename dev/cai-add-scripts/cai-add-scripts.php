@@ -6,7 +6,7 @@
  * Author: Childress Agency
  * Author URI: https://childressagency.com
  * Copyright: 2021 Childress Agency
- * Version: 1.0.7
+ * Version: 1.0.8
  * Text Domain: cai-add-scripts
  * 
  * @package Childress Agency Tools
@@ -31,7 +31,7 @@ if(!class_exists('CAI_Add_Scripts')){
         'license_active' => $this->validate_license(),
         'capability' => 'manage_options',
         'body_open_support' => $this->is_body_open_supported(),
-        'gtm_id' => get_option('cai_add_scripts_gtm_id')
+        'gtm_id' => get_option('cai_gtm_id')
       );
 
       $this->load_dependencies();
