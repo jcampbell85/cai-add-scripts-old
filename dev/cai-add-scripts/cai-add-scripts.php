@@ -90,12 +90,20 @@ if(!class_exists('CAI_Add_Scripts')){
 
     function enqueue_admin_styles(){
       wp_register_style(
-        $this->settings['plugin_slug'],
-        $this->settings['url'] . 'css/cai-add-scripts.css',
+        'cai-tools-menu',
+        $this->settings['url'] . 'css/cai-tools-menu.css',
         false,
         $this->settings['version']
       );
 
+      wp_register_style(
+        $this->settings['plugin_slug'],
+        $this->settings['url'] . 'css/' . $this->settings['plugin_slug'] . '.css',
+        false,
+        $this->settings['version']
+      );
+
+      wp_enqueue_style('cai-tools-menu');
       wp_enqueue_style($this->settings['plugin_slug']);
     }
 

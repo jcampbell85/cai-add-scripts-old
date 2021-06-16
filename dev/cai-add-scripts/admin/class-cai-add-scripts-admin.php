@@ -38,7 +38,7 @@ if(!class_exists('CAI_Add_Scripts_Admin')){
         esc_html__('Add Scripts', 'cai-add-scripts'),
         esc_html__('Add Scripts', 'cai-add-scripts'),
         $this->settings['capability'],
-        'cai-tools-menu',
+        $this->settings['plugin_slug'],
         array($this, 'add_scripts_page_display')
       );
     } 
