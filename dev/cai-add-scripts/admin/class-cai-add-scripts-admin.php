@@ -29,7 +29,7 @@ if(!class_exists('CAI_Add_Scripts_Admin')){
           'cai-tools-menu',
           '',
           //plugins_url('cai-add-scripts/images/childressagency-icon.png'),
-          $this->settings['url'] . '/images/childressagency-icon.pnt',
+          $this->settings['url'] . '/images/childressagency-icon.png',
           81
         );
       }
