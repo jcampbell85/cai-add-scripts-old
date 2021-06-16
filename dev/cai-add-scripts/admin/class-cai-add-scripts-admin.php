@@ -28,7 +28,8 @@ if(!class_exists('CAI_Add_Scripts_Admin')){
           $this->settings['capability'],
           'cai-tools-menu',
           '',
-          plugins_url('cai-add-scripts/images/cai-logo.png'),
+          //plugins_url('cai-add-scripts/images/childressagency-icon.png'),
+          $this->settings['url'] . '/images/childressagency-icon.pnt',
           81
         );
       }

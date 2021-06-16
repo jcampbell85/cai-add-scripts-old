@@ -8,3 +8,10 @@
   font-weight: bold;
   margin-top: 15px;
 }
+
+.cai-settings-logo{
+  display: block;
+  height: auto;
+  max-width: 100%;
+  margin-bottom: 40px;
+}

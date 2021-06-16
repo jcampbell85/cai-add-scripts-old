@@ -1,19 +1,19 @@
 {
-  "name" : "CAI Tools Add Scripts",
-  "version" : "1.0.8",
+  "name" : "Childress Agency Tools - Add Scripts",
+  "version" : "1.0.9",
   "download_url": "https://childressagency.com/cai-add-scripts/cai-add-scripts.zip",
   "requires": "5.2",
   "tested": "5.7.2",
   "requires_php": "7.0",
-  "last_updated": "2021-06-14 17:00:00",
+  "last_updated": "2021-06-16 17:00:00",
   "sections": {
     "description": "Add GTM and scripts to header, footer and body open (if supported)",
     "installation": "Upload the plugin to your blog, Activate it, that's it!",
-    "changelog": "<h4>1.0.8 - June 14, 2021</h4><ul><li>Fixed spelling of CSS file</li><li>Fixed license validation</li><li>Fixed typo in settings forms</li><li>Fixed GTM ID setting check</li><li>Fixed outputs</li></ul><h4>1.0.0 – June 10, 2021</h4><ul><li>Initial release</li></ul>"
+    "changelog": "<h4>1.0.9 - June 16, 2021</h4><ul><li>Added logo to settings page</li></ul><h4>1.0.8 - June 14, 2021</h4><ul><li>Fixed spelling of CSS file</li><li>Fixed license validation</li><li>Fixed typo in settings forms</li><li>Fixed GTM ID setting check</li><li>Fixed outputs</li></ul><h4>1.0.0 – June 10, 2021</h4><ul><li>Initial release</li></ul>"
   },
   "banners": {
-    "low": "https://childressagency.com/cai-add-scripts/banner-772x250.jpg",
-    "high": "https://childressagency.com/cai-add-scripts/banner-1544x500.jpg"
+    "low": "https://childressagency.com/cai-add-scripts/banner-772x250.png",
+    "high": "https://childressagency.com/cai-add-scripts/banner-1544x500.png"
   },
   "contributors" : {
     "John Campbell" : "https://childressagency.com"

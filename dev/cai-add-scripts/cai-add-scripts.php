@@ -6,7 +6,7 @@
  * Author: Childress Agency
  * Author URI: https://childressagency.com
  * Copyright: 2021 Childress Agency
- * Version: 1.0.8
+ * Version: 1.0.9
  * Text Domain: cai-add-scripts
  * 
  * @package Childress Agency Tools

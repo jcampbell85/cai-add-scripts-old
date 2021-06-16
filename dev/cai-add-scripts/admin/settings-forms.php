@@ -10,6 +10,7 @@
 ?>
 
 <div class="wrap">
+  <img src="<?php echo esc_html($this->settings['url']); ?>/images/childressagency-logo.png" class="cai-settings-logo" alt="Childress Agency Logo" />
   <h1><?php echo esc_html__('Childress Agency Tools - Add Scripts', 'cai-add-scripts'); ?></h1>
   <h3><?php echo esc_html__('Google Tag Manager ID', 'cai-add-scripts'); ?></h3>
   <p>
