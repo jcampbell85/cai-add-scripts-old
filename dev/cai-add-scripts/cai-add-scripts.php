@@ -43,6 +43,7 @@ if(!class_exists('CAI_Add_Scripts')){
     function load_dependencies(){
       require_once $this->settings['dir'] . '/public/class-cai-add-scripts-public.php';
       require_once $this->settings['dir'] . '/admin/class-cai-add-scripts-admin.php';
+      require_once $this->settings['dir'] . '/class-cai-license-manager-client.php';
       //require_once $this->settings['dir'] . '/vendors/plugin-update-checker/plugin-update-checker.php';
       //require_once $this->settings['dir'] . '/admin/class-cai-tools-plugin-updater.php';
     }
@@ -52,6 +53,18 @@ if(!class_exists('CAI_Add_Scripts')){
       //add_action('plugins_loaded', array($this, 'cai_update_checker'));
       add_action ('admin_enqueue_scripts', array($this, 'enqueue_admin_styles'));
       add_filter('plugin_action_links_' . plugin_basename(__FILE__), array($this, 'add_settings_link'));
+      if(is_admin()){
+        add_action('init', array($this, 'init_license_manager_client'));
+      }
+    }
+
+    function init_license_manager_client(){
+      $license_manager = new CAI_License_Manager_Client(
+        $this->settings,
+        'https://dev.childressagency.com/testsite/api/cai-license-manager/v1',
+        'plugin',
+        'cai-add-scripts.zip'
+      );
     }
 
     function define_public_hooks(){
