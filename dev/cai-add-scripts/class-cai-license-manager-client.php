@@ -94,7 +94,7 @@ if(!class_exists('CAI_License_Manager_Client')){
             'slug' => $args->slug,
             'download_link' => $info->package_url,
 
-            'tested' => isset ($info->tested) ? $info-tested : '',
+            'tested' => isset ($info->tested) ? $info->tested : '',
             'requires' => isset($info->requires) ? $info->requires : '',
             'last_updated' => isset($info->last_updated) ? $info->last_updated : '',
             'homepage' => isset($info->description_url) ? $info->description_url : '',
@@ -108,7 +108,7 @@ if(!class_exists('CAI_License_Manager_Client')){
               'high' => isset($info->banner_high) ? $info->banner_high : ''
             ),
 
-            'external' -> true
+            'external' => true
           );
 
           if(isset($info->changelog)){
@@ -198,7 +198,7 @@ if(!class_exists('CAI_License_Manager_Client')){
           <div class="update-nag">
             <p><?php echo $msg; ?></p>
             <p>
-              <a href="<?php echo admin_url('options-general.php?page=' . $this->get_settings_page_slug(); ?>">
+              <a href="<?php echo admin_url('options-general.php?page=' . $this->get_settings_page_slug()); ?>">
                 <?php echo esc_html__('Complete the setup now.', 'cai-add-scripts'); ?>
               </a>
             </p>
@@ -226,7 +226,7 @@ if(!class_exists('CAI_License_Manager_Client')){
       $settings_group_id = $this->settings['plugin_slug'] . '-license-settings-group';
       $settings_section_id = $this->settings['plugin_slug'] . '-license-settings-section';
 
-      register_setting($setting_group_id, $this->get_settings_field_name());
+      register_setting($settings_group_id, $this->get_settings_field_name());
 
       add_settings_section(
         $settings_section_id,
