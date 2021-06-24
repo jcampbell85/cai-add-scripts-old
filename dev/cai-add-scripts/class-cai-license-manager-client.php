@@ -33,6 +33,7 @@ if(!class_exists('CAI_License_Manager_Client')){
       }
       elseif($type == 'plugin'){
         add_filter('pre_set_site_transient_update_plugins', array($this, 'check_for_update'));
+        //add_filter('get_site_transient_update_plugins', array($this, 'check_for_update'));
         add_filter('plugins_api', array($this, 'plugins_api_handler'), 10, 3);
       }
     }
@@ -56,6 +57,7 @@ if(!class_exists('CAI_License_Manager_Client')){
         }
         else{
           $plugin_slug = plugin_basename($this->plugin_file);
+          //$plugin_slug = $this->settings['plugin_slug'];
 
           $transient->response[$plugin_slug] = (object)array(
             'new_version' => $info->version,
@@ -195,10 +197,10 @@ if(!class_exists('CAI_License_Manager_Client')){
         $msg = esc_html__('Please enter your email and license key to enable updates to %s.', 'cai-add-scripts');
         $msg = sprintf($msg, $this->settings['plugin_name']);
         ?>
-          <div class="update-nag">
+          <div class="notice notice-warning">
             <p><?php echo $msg; ?></p>
             <p>
-              <a href="<?php echo admin_url('options-general.php?page=' . $this->get_settings_page_slug()); ?>">
+              <a href="<?php echo admin_url('admin.php?page=' . $this->get_settings_page_slug()); ?>">
                 <?php echo esc_html__('Complete the setup now.', 'cai-add-scripts'); ?>
               </a>
             </p>
@@ -213,10 +215,19 @@ if(!class_exists('CAI_License_Manager_Client')){
         $this->settings['plugin_name']
       );
 
-      add_options_page(
+      /*add_options_page(
         $title,
         $title,
         'read',
+        $this->get_settings_page_slug(),
+        array($this, 'render_licenses_menu')
+      );*/
+
+      add_submenu_page(
+        $this->settings['plugin_slug'],
+        $title,
+        $title,
+        $this->settings['capability'],
         $this->get_settings_page_slug(),
         array($this, 'render_licenses_menu')
       );
@@ -280,6 +291,9 @@ if(!class_exists('CAI_License_Manager_Client')){
     function render_email_settings_field(){
       $settings_field_name = $this->get_settings_field_name();
       $options = get_option($settings_field_name);
+      if(!isset($options['email'])){
+        $options['email'] = '';
+      }
       ?>
         <input type="email" 
             name="<?php echo $settings_field_name; ?>[email]"
@@ -291,6 +305,9 @@ if(!class_exists('CAI_License_Manager_Client')){
     function render_license_key_settings_field(){
       $settings_field_name = $this->get_settings_field_name();
       $options = get_option($settings_field_name);
+      if(!isset($options['license_key'])){
+        $options['license_key'] = '';
+      }
       ?>
         <input type="text"
             name="<?php echo $settings_field_name; ?>[license_key]"
