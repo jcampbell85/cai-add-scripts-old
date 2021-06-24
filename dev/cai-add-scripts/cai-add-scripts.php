@@ -23,7 +23,7 @@ if(!class_exists('CAI_Add_Scripts')){
       $plugin_data = get_file_data(__FILE__, array('Version' => 'Version'));
 
       $this->settings = array(
-        'plugin_name' => __('Childress Agency Add Scripts', 'cai-add-scripts'),
+        'plugin_name' => __('CAI Add Scripts', 'cai-add-scripts'),
         'plugin_slug' => 'cai-add-scripts',
         'version' => $plugin_data['Version'],
         'dir' => dirname(__FILE__),
@@ -61,7 +61,7 @@ if(!class_exists('CAI_Add_Scripts')){
     function init_license_manager_client(){
       $license_manager = new CAI_License_Manager_Client(
         $this->settings,
-        'https://dev.childressagency.com/testsite/api/cai-license-manager/v1',
+        'http://dev.childressagency.com/testsite/api/cai-license-manager/v1',
         'plugin',
         'cai-add-scripts.zip'
       );
@@ -103,20 +103,12 @@ if(!class_exists('CAI_Add_Scripts')){
 
     function enqueue_admin_styles(){
       wp_register_style(
-        'cai-tools-menu',
-        $this->settings['url'] . 'css/cai-tools-menu.css',
-        false,
-        $this->settings['version']
-      );
-
-      wp_register_style(
         $this->settings['plugin_slug'],
         $this->settings['url'] . 'css/' . $this->settings['plugin_slug'] . '.css',
         false,
         $this->settings['version']
       );
 
-      wp_enqueue_style('cai-tools-menu');
       wp_enqueue_style($this->settings['plugin_slug']);
     }
 
@@ -137,7 +129,7 @@ if(!class_exists('CAI_Add_Scripts')){
     }
 
     public function add_settings_link($links){
-      $links[] = '<a href="' . esc_url(get_admin_url(null, 'admin.php?page=cai-tools-menu')) . '">' . esc_html__('Settings', 'cai-add-scripts') . '</a>';
+      $links[] = '<a href="' . esc_url(get_admin_url(null, 'admin.php?page=cai-add-scripts')) . '">' . esc_html__('Settings', 'cai-add-scripts') . '</a>';
 
       return $links;
     }
