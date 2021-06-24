@@ -32,8 +32,9 @@ if(!class_exists('CAI_License_Manager_Client')){
         add_filter('pre_set_site_transient_update_themes', array($this, 'check_for_update'));
       }
       elseif($type == 'plugin'){
-        add_filter('pre_set_site_transient_update_plugins', array($this, 'check_for_update'));
+        //add_filter('pre_set_site_transient_update_plugins', array($this, 'check_for_update'));
         //add_filter('get_site_transient_update_plugins', array($this, 'check_for_update'));
+        add_filter('site_transient_update_plugins', array($this, 'check_for_update'));
         add_filter('plugins_api', array($this, 'plugins_api_handler'), 10, 3);
       }
     }
@@ -56,13 +57,13 @@ if(!class_exists('CAI_License_Manager_Client')){
           );
         }
         else{
-          $plugin_slug = plugin_basename($this->plugin_file);
+          $plugin_file = plugin_basename($this->plugin_file);
           //$plugin_slug = $this->settings['plugin_slug'];
 
-          $transient->response[$plugin_slug] = (object)array(
+          $transient->response[$plugin_file] = (object)array(
             'new_version' => $info->version,
             'package' => $info->package_url,
-            'slug' => $plugin_slug
+            'slug' => $this->settings['plugin_slug']
           );
         }
       }
