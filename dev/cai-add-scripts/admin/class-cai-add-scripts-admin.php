@@ -21,20 +21,18 @@ if(!class_exists('CAI_Add_Scripts_Admin')){
     }
 
     function create_admin_menu(){
-      if(empty($GLOBALS['admin_page_hooks']['cai-tools-menu'])){
-        add_menu_page(
-          esc_html__('Childress Agency Tools', 'cai-add-scripts'),
-          esc_html__('Childress Agency Tools', 'cai-add-scripts'),
-          $this->settings['capability'],
-          'cai-tools-menu',
-          '',
-          $this->settings['url'] . '/images/childressagency-icon.png',
-          81
-        );
-      }
+      add_menu_page(
+        esc_html__('CAI Add Scripts', 'cai-add-scripts'),
+        esc_html__('CAI Add Scripts', 'cai-add-scripts'),
+        $this->settings['capability'],
+        $this->settings['plugin_slug'],
+        array($this, 'add_scripts_page_display'),
+        $this->settings['url'] . '/images/childressagency-icon.png',
+        81
+      );
 
       add_submenu_page(
-        'cai-tools-menu',
+        $this->settings['plugin_slug'],
         esc_html__('Add Scripts', 'cai-add-scripts'),
         esc_html__('Add Scripts', 'cai-add-scripts'),
         $this->settings['capability'],

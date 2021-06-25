@@ -6,7 +6,7 @@
  * Author: Childress Agency
  * Author URI: https://childressagency.com
  * Copyright: 2021 Childress Agency
- * Version: 1.0.9
+ * Version: 1.1.2
  * Text Domain: cai-add-scripts
  * 
  * @package Childress Agency Tools
@@ -23,7 +23,7 @@ if(!class_exists('CAI_Add_Scripts')){
       $plugin_data = get_file_data(__FILE__, array('Version' => 'Version'));
 
       $this->settings = array(
-        'plugin_name' => __('Childress Agency Add Scripts', 'cai-add-scripts'),
+        'plugin_name' => __('CAI Add Scripts', 'cai-add-scripts'),
         'plugin_slug' => 'cai-add-scripts',
         'version' => $plugin_data['Version'],
         'dir' => dirname(__FILE__),
@@ -43,15 +43,28 @@ if(!class_exists('CAI_Add_Scripts')){
     function load_dependencies(){
       require_once $this->settings['dir'] . '/public/class-cai-add-scripts-public.php';
       require_once $this->settings['dir'] . '/admin/class-cai-add-scripts-admin.php';
-      require_once $this->settings['dir'] . '/vendors/plugin-update-checker/plugin-update-checker.php';
+      require_once $this->settings['dir'] . '/class-cai-license-manager-client.php';
+      //require_once $this->settings['dir'] . '/vendors/plugin-update-checker/plugin-update-checker.php';
       //require_once $this->settings['dir'] . '/admin/class-cai-tools-plugin-updater.php';
     }
 
     function init(){
       add_action('init', array($this, 'cai_load_textdomain'));
-      add_action('plugins_loaded', array($this, 'cai_update_checker'));
+      //add_action('plugins_loaded', array($this, 'cai_update_checker'));
       add_action ('admin_enqueue_scripts', array($this, 'enqueue_admin_styles'));
       add_filter('plugin_action_links_' . plugin_basename(__FILE__), array($this, 'add_settings_link'));
+      if(is_admin()){
+        add_action('init', array($this, 'init_license_manager_client'));
+      }
+    }
+
+    function init_license_manager_client(){
+      $license_manager = new CAI_License_Manager_Client(
+        $this->settings,
+        'http://dev.childressagency.com/testsite/api/cai-license-manager/v1',
+        'plugin',
+        __FILE__
+      );
     }
 
     function define_public_hooks(){
@@ -90,20 +103,12 @@ if(!class_exists('CAI_Add_Scripts')){
 
     function enqueue_admin_styles(){
       wp_register_style(
-        'cai-tools-menu',
-        $this->settings['url'] . 'css/cai-tools-menu.css',
-        false,
-        $this->settings['version']
-      );
-
-      wp_register_style(
         $this->settings['plugin_slug'],
         $this->settings['url'] . 'css/' . $this->settings['plugin_slug'] . '.css',
         false,
         $this->settings['version']
       );
 
-      wp_enqueue_style('cai-tools-menu');
       wp_enqueue_style($this->settings['plugin_slug']);
     }
 
@@ -124,7 +129,7 @@ if(!class_exists('CAI_Add_Scripts')){
     }
 
     public function add_settings_link($links){
-      $links[] = '<a href="' . esc_url(get_admin_url(null, 'admin.php?page=cai-tools-menu')) . '">' . esc_html__('Settings', 'cai-add-scripts') . '</a>';
+      $links[] = '<a href="' . esc_url(get_admin_url(null, 'admin.php?page=cai-add-scripts')) . '">' . esc_html__('Settings', 'cai-add-scripts') . '</a>';
 
       return $links;
     }
