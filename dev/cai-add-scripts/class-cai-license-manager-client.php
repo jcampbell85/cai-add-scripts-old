@@ -211,10 +211,10 @@ if(!class_exists('CAI_License_Manager_Client')){
     }
 
     function add_license_settings_page(){
-      $title = sprintf(
+      /*$title = sprintf(
         esc_html__('%s License', 'cai-add-scripts'),
         $this->settings['plugin_name']
-      );
+      );*/
 
       /*add_options_page(
         $title,
@@ -223,6 +223,8 @@ if(!class_exists('CAI_License_Manager_Client')){
         $this->get_settings_page_slug(),
         array($this, 'render_licenses_menu')
       );*/
+
+      $title = esc_html__('License', 'cai-add-scripts');
 
       add_submenu_page(
         $this->settings['plugin_slug'],
